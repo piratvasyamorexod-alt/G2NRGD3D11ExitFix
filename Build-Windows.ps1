@@ -43,7 +43,7 @@ $vdfScript = Join-Path $template "vdf/build.vm"
 $scriptBody = [IO.File]::ReadAllText($vdfScript)
 [IO.File]::WriteAllText($vdfScript, ($scriptBody -replace '(?m)^Comment=[^\r\n]*', 'Comment='))
 
-cmake -S $template -B $build -G "Visual Studio 17 2022" -A Win32 -DGOTHIC_API_G2A=ON -DPROJECT_VERSION=0.1.0.0
+cmake -S $template -B $build -G "Visual Studio 17 2022" -A Win32 '-DGOTHIC_API_G2A=ON' '-DPROJECT_VERSION:STRING=0.1.0.0'
 Check "CMake configure failed"
 cmake --build $build --config Release --parallel 2
 Check "Plugin or VDF build failed"
