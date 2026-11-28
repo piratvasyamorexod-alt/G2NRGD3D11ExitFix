@@ -1,0 +1,25 @@
+name: Build G2NR GD3D11 Exit Fix
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  signatures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          c++ -std=c++20 -Wall -Wextra -Werror tests/exit_patch.cpp -o exit-patch-test
+          ./exit-patch-test
+  windows:
+    needs: signatures
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Union plugin
+        shell: powershell
+        run: ./Build-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G2NR_GD3D11ExitFix
+          path: release/G2NR_GD3D11ExitFix.vdf
+          if-no-files-found: error
