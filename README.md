@@ -1,0 +1,1 @@
+# G2NRGD3D11ExitFix
